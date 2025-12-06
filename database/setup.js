@@ -4,7 +4,7 @@ require('dotenv').config();
 // Initialize database connection
 const db = new Sequelize({
     dialect: 'sqlite',
-    storage: `database/${process.env.DB_NAME}` || 'tasks.db',
+    storage: process.env.DB_NAME ? `database/${process.env.DB_NAME}` : 'database/tasks.db',
     logging: false
 });
 
